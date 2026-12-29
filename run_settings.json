@@ -1,0 +1,88 @@
+{
+  "paths": 10000,
+  "seed": 20261229,
+  "first_year": 2027,
+  "last_year": 2035,
+  "copper_2025_t": 890346,
+  "copper_2026_t": 930000,
+  "mining_transmission_2025_mwh": 9713242.87,
+  "mining_distribution_2025_mwh": 72128.5,
+  "target_t": 3000000,
+  "target_year": 2031,
+  "slower_t": 1500000,
+  "slower_year": 2035,
+  "transmission_loss": 0.064,
+  "intensity_mwh_t": [
+    3.5,
+    5.03,
+    8
+  ],
+  "nonmine_growth": [
+    0.02,
+    0.045,
+    0.07
+  ],
+  "nonmine_weather_sd": 0.02,
+  "hydro_persistence": 0.55,
+  "kariba_kafue_latent_corr": 0.65,
+  "imports_kafue_latent_corr": 0.55,
+  "kariba_after_2027_bcm": [
+    8,
+    11.5,
+    18
+  ],
+  "itt_inflow_bcm": [
+    3,
+    5,
+    7.5
+  ],
+  "kgu_local_bcm": [
+    0.55,
+    0.8,
+    1.2
+  ],
+  "ror_cf": [
+    0.45,
+    0.6,
+    0.7
+  ],
+  "hydro_availability": [
+    0.83,
+    0.9,
+    0.95
+  ],
+  "imports_mw": [
+    200,
+    400,
+    550
+  ],
+  "solar_cf": [
+    0.2,
+    0.23,
+    0.25
+  ],
+  "solar_weekly_sd": 0.1,
+  "thermal_delay_months": [
+    0,
+    6,
+    12,
+    24
+  ],
+  "thermal_delay_prob": [
+    0.45,
+    0.25,
+    0.2,
+    0.1
+  ],
+  "paced_solar_mw_per_year": 400,
+  "paced_dispatchable_mw_per_year": 100,
+  "nameplate_target_mw": 10000,
+  "build_target_year": 2031,
+  "solar_heavy_share": 0.9,
+  "balanced_solar_share": 0.7,
+  "new_dispatchable_available": 0.85,
+  "material_fraction": 0.01,
+  "firm_coverage": 0.95,
+  "later_t": 3000000,
+  "later_year": 2040
+}

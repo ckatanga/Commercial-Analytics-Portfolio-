@@ -1,0 +1,41 @@
+fleet,test,p_any
+fixed,Sampled inputs,1.0
+fixed,Firm exports removed,1.0
+fixed,Imports down 150 MW,1.0
+fixed,500 extra firm MW,0.9889
+fixed,1000 extra firm MW,0.6458
+fixed,1500 extra firm MW,0.1207
+fixed,Fixed intensity 3.50 MWh/t,1.0
+fixed,Fixed intensity 5.03 MWh/t,1.0
+fixed,Fixed intensity 8.00 MWh/t,1.0
+fixed,"IRP mine load, 14.853 TWh",0.9694
+paced,Sampled inputs,0.9976
+paced,Firm exports removed,0.9857
+paced,Imports down 150 MW,0.9999
+paced,500 extra firm MW,0.7684
+paced,1000 extra firm MW,0.1765
+paced,1500 extra firm MW,0.0033
+paced,Fixed intensity 3.50 MWh/t,0.9009
+paced,Fixed intensity 5.03 MWh/t,1.0
+paced,Fixed intensity 8.00 MWh/t,1.0
+paced,"IRP mine load, 14.853 TWh",0.3018
+solar90,Sampled inputs,0.9962
+solar90,Firm exports removed,0.9776
+solar90,Imports down 150 MW,0.9999
+solar90,500 extra firm MW,0.7192
+solar90,1000 extra firm MW,0.1419
+solar90,1500 extra firm MW,0.0019
+solar90,Fixed intensity 3.50 MWh/t,0.841
+solar90,Fixed intensity 5.03 MWh/t,0.9999
+solar90,Fixed intensity 8.00 MWh/t,1.0
+solar90,"IRP mine load, 14.853 TWh",0.2135
+mix70,Sampled inputs,0.3778
+mix70,Firm exports removed,0.2186
+mix70,Imports down 150 MW,0.5731
+mix70,500 extra firm MW,0.0264
+mix70,1000 extra firm MW,0.0
+mix70,1500 extra firm MW,0.0
+mix70,Fixed intensity 3.50 MWh/t,0.0001
+mix70,Fixed intensity 5.03 MWh/t,0.0995
+mix70,Fixed intensity 8.00 MWh/t,0.9999
+mix70,"IRP mine load, 14.853 TWh",0.0

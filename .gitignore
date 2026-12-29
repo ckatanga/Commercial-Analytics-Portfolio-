@@ -1,0 +1,38 @@
+# Local Python environments and runtime files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Generated runs and path-level arrays
+run/
+run[0-9]*/
+demo/
+trial/
+v2/run/
+v2/trial/
+v2/all_cases/
+*.npz
+/power-dispatch/mix_sweep.csv
+/power-dispatch/late_years.csv
+/power-dispatch/dispatch_check.csv
+/power-dispatch/path_check.csv
+
+# Local configuration, credentials and editor metadata
+.env
+.env.*
+my_settings.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.xlsx
+
+# Financial scenarios used for local exploration
+private*.json
+~$*
+*.bak
