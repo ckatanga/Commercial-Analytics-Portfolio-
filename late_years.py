@@ -15,8 +15,9 @@ def run(y):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jobs',type=int,default=1)
-    parser.add_argument('--out',type=Path,default=HERE/'late_years.csv')
+    parser.add_argument('--out',type=Path,default=HERE/'run_checks'/'late_years.csv')
     a=parser.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(a.jobs) as ex: rows=list(ex.map(run,range(2031,2036)))
     df=pd.DataFrame([r for pair in rows for r in pair])
     df.to_csv(a.out,index=False)

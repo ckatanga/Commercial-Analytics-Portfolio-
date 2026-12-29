@@ -3,7 +3,7 @@ import calendar
 import json
 from pathlib import Path
 import numpy as np
-from v2 import zambia_dispatch_fixed as v2
+import zambia_dispatch_fixed as v2
 
 HERE = Path(__file__).resolve().parent
 FLEET = ('fixed','paced','solar90','mix70')
@@ -13,7 +13,7 @@ TRI = ('intensity_mwh_t','nonmine_growth','kariba_after_2027_bcm','itt_inflow_bc
 
 def load(fp=HERE/'settings.json'):
     cfg=json.loads(Path(fp).read_text(encoding='utf-8'))
-    base,monthly,hourly=v2.load_inputs(HERE/'v2'/'zambia_dispatch_inputs_v2.xlsx')
+    base,monthly,hourly=v2.load_inputs(HERE/'zambia_dispatch_inputs_v2.xlsx')
     base=base['Base_2027']
     if (cfg['first_year'],cfg['last_year'])!=(2027,2035):
         raise ValueError('This model uses 2027 to 2035 and the 2026 base.')

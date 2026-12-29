@@ -1,54 +1,64 @@
-# What is a faster exploration result worth?
+# Chiyangi Ronald Katanga | Commercial analytics
 
-**Mining · Investment appraisal · Anonymised recruitment case**
+[Mining economics](lab-economics.md) · [Agricultural GIS](farm-gis.md) · [Power dispatch](power-dispatch.md) · [Portfolio PDF](Chiyangi%20Ronald%20Katanga%20-%20Commercial%20Analytics%20One-Pager.pdf) · [LinkedIn](https://www.linkedin.com/in/chiyangi-katanga-9a0988422/)
 
-A remote exploration programme has to choose between preparing samples on site, screening them early or changing the commercial terms of external testing. I compared seven options. My recommendation was to pilot preparation and screening for six weeks while continuing to confirm every sample externally. The proposed pilot budget was approximately US$108,700. The case includes no pilot results or realised savings.
+![Commercial analytics across mining, agriculture and power in Zambia](cover.png)
 
-[Assumptions](assumptions.json) · [Python model](lab.py) · [All seven options](options.csv) · [Tests](test_lab.py) · [Portfolio](../README.md)
+I work in commercial finance and analytics in Zambia. These projects show how I use operating data to decide where to invest, which cost to challenge and when a plan needs to change.
 
-![Present value of onsite preparation if accepted, when screening is added and when the laboratory repeats preparation.](../assets/lab.png)
+## Selected projects
 
-## The decision
+| Case study | Decision | What changes the answer |
+|---|---|---|
+| [Mining economics](lab-economics.md) | Should an exploration team prepare samples on site? | A laboratory fee credit moves the three-year NPV from **−US$716,339** to **+US$263,450**. |
+| [Agricultural GIS](farm-gis.md) | Which field needs attention first? | In a 45 ha example, Field A loses **K100,000** against budget. The farm total shows a smaller **K75,000** decline. |
+| [Power dispatch](power-dispatch.md) | Can 10,000 MW support three million tonnes of copper? | Changing the mix of new capacity cuts the share of simulations with a shortfall above 1% of annual demand from **49.65%** to **2.70%**. |
 
-**Preparation and speed have different sources of value.** In the base case, 36,000 samples at an all-in US$68 cost US$2.448 million a year. A US$13.15 preparation credit on 95% of samples saves US$449,730 before local costs. After US$252,715 of site costs, the annual saving is US$197,015. The separate cost of screening needs a field benefit to justify it.
+## 01 / Mining economics
 
-| Option | Annual lab orders | Annual cash cost | Upfront cost | Three-year NPV vs. baseline |
-|---|---:|---:|---:|---:|
-| Full external testing | 36,000 | $2,448,000 | $0 | $0 |
-| Site preparation only | 36,000 | $2,250,985 | $165,770 | **+$263,450** |
-| Screen and confirm all | 36,000 | $2,272,973 | $432,069 | −$50,752 |
-| Selective testing, owned equipment | 22,752 | $1,597,342 | $432,069 | +$1,421,189 |
-| Selective testing, vendor | 22,752 | $1,979,639 | $183,678 | +$836,701 |
-| Rush assay | 36,000 | $4,788,000 | $0 | −$5,097,964 |
-| Faster shipping | 36,000 | $2,664,000 | $0 | −$470,581 |
+[Read the mining case](lab-economics.md) · [Compare seven options](options.csv) · [Inspect assumptions](assumptions.json) · [Python model](lab.py)
 
-All figures are US dollars. Valuation is pre-tax, at 12%, with 75% realisation in year one, full benefits in years two and three and no residual value. The US$165,770 preparation investment includes the pilot. Adding it again would overstate capital needs. Payback is interpolated using undiscounted cash flows. Blank payback or return fields indicate no payback inside three years or no meaningful IRR.
+I would confirm the laboratory's fee credit in writing before buying equipment. Faster screening could bring forward field decisions by 78 days. To justify the extra cost over sample preparation alone, the team would need to demonstrate about US$144,221 in recurring annual benefits.
 
-## Three tests before committing capital
+![Three-year value of site preparation under different laboratory terms](lab.png)
 
-1. **Confirm the fee credit.** If the lab charges for preparation again on every sample, the preparation-only NPV falls to −US$716,339. Obtain written commercial and quality terms.
-2. **Measure the value of earlier information.** A two-day indication arrives 78 days before the full result. Screening needs US$144,221 in recurring annual benefits, or US$1,849 per programme day saved, to beat preparation alone. Track the actual cost of avoided moves, delays and drilling decisions. Multiplying that threshold by sample count would double count the benefit.
-3. **Estimate what a missed sample costs.** The cheaper routing options could leave 288 above-threshold samples unconfirmed each year. Assuming zero benefit from speed, a loss of about US$1,845 per missed hit wipes out the advantage of owned selective testing over preparation alone. The equivalent threshold against screening and confirming all samples is US$2,346. The comparator changes the answer.
+## 02 / Agricultural GIS
 
-## Reproduce and stress the model
+[Read the agricultural case](farm-gis.md) · [GIS layer](fields.gpkg) · [SQL calculation](margins.sql) · [Python model](farm.py) · [Field results](margins.csv)
 
-From this directory, run any of these commands with Python 3.12. The calculations use only the standard library.
+I mapped a 750 ha property at Nkwe Farm for budget planning. This illustration uses three fictional fields to protect private farm data. I would investigate Field A's yield forecast first. Field C needs a separate price review because a 10% fall in price would turn its K10,000 margin into a K15,000 loss.
+
+![Illustrative field map and gross margin variance by field](farm.png)
+
+## 03 / Copper and electricity
+
+[Read the power dispatch case](power-dispatch.md) · [Excel model](Zambia_Copper_Power_2027_2035.xlsx) · [Ten generation mixes](mix_sweep.csv) · [Methods](METHODOLOGY.md) · [Hourly dispatch](hourly-dispatch.md)
+
+I would match the date each mine needs electricity to the supply available after sunset and through dry years. I compared two ways to reach 10,000 MW by 2031, running 10,000 simulations for each. When solar made up 90% of the additions, 4,965 simulations left more than 1% of annual domestic demand unmet. At 70% solar, with dispatchable plants making up the balance, that count fell to 270.
+
+Both scenarios assume the new dispatchable plants can supply 85% of their rated capacity every hour. Results depend on mine loads, water availability and plant performance. The analysis does not price the investments.
+
+![Risk of a shortfall above 1% of annual demand across ten mixes of new supply](power.png)
+
+## Try the analysis
+
+In the [Excel workbook](Zambia_Copper_Power_2027_2035.xlsx), change the yellow cell **C7** on **Copper test** to compare 2031 copper volumes.
+
+To run the code, download the repository, extract the files and open a terminal in the directory containing this README. The mining and farm examples use the Python 3.12 standard library.
 
 ```bash
-python lab.py
 python lab.py --reject-prep
-python lab.py --day-value 2000
-python lab.py --miss-cost 2500
-python lab.py --inputs assumptions.json --export comparison.csv
-python -m unittest discover -v
+python farm.py --price 4500
 ```
 
-The `npv_usd` column uses cash cost differences only. `adjusted_npv_usd` adds annual value per day earlier and deducts the assumed cost per unconfirmed hit. Both changes use the same deployment factor as the operating savings. The model calculates first-result time independently from final confirmation.
+For the full set of tests, the workbook audit and a short power simulation, use a Python 3.12 virtual environment.
 
-## Screening logic and provenance
+```bash
+python -m pip install -r requirements.txt
+python check_portfolio.py
+python zambia_monte_carlo.py --paths 100 --jobs 1 --out demo
+```
 
-- The assumed share of samples above threshold is 25%. Priority samples are 20% of all submissions and are always confirmed. The model assumes they have the same hit rate as the other samples.
-- Among remaining samples the assumed sensitivity is 95% and specificity is 75%. The laboratory receives every positive and a 20% audit of negatives. Expected unconfirmed hits are 36,000 × 80% × 25% × 5% × 80% = 288. This is a count of samples. A missed discovery has a different economic meaning.
-- The reduced-volume lab price includes a 5% uplift on the fee after the preparation credit. Freight is separate. Site and vendor costs are held fixed when varying volume, so larger programmes need their own capacity review.
-- I used the annual workload as the volume anchor. Daily throughput multiplied by scheduled days would imply a different total. Actual operating days and utilisation would need to be reconciled before investment.
-- This is a compact reconstruction of my November 2026 analysis. It uses aggregated, rounded cost assumptions to reproduce the seven option totals. The original employer brief, procurement schedules, internal documents and identities are excluded. The model does not claim that screening performance was observed or that the investment was implemented.
+The [reproduction guide](METHODOLOGY.md#reproducing-the-analysis) covers the 10,000-path results. The [hourly model notes](hourly-dispatch.md) explain the water balances, battery operation and year-end storage assumptions.
+
+The mining case is an anonymised reconstruction. The field budgets are synthetic. The power study is an independent scenario analysis using public sources and explicit assumptions.

@@ -11,7 +11,7 @@ import numpy as np
 import json
 
 base=Path(__file__).resolve().parent
-data=base/'reference'
+data = base
 spec=json.loads((data/'run_settings.json').read_text())
 d=pd.read_csv(data/'demand.csv')
 risk=pd.read_csv(data/'risk.csv').query("copper=='target'")
@@ -107,5 +107,7 @@ rule(.053,.948,.063)
 text(.054,.048,'The annual build adds 400 MW solar and 100 MW dispatchable each January from 2028. The 10 GW cases stop adding in 2031.',9,muted)
 text(.054,.032,'Results depend on assumed mine loads, water and outages. The model allows flexible hydro scheduling and omits grid congestion.',9,muted)
 text(.054,.016,'Inputs include the 2027 Budget Speech, ERB 2025 report and Ministry of Energy strategy. See the workbook for sources and limits.',9,muted)
-fig.savefig(data/'Zambia_Copper_Power_Outlook.png',dpi=180)
+output = base / 'run_charts'
+output.mkdir(exist_ok=True)
+fig.savefig(output / 'Zambia_Copper_Power_Outlook.png', dpi=180)
 plt.close(fig)

@@ -24,8 +24,9 @@ def solve_pair(pair):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jobs',type=int,default=1)
-    parser.add_argument('--out',type=Path,default=HERE/'mix_sweep.csv')
+    parser.add_argument('--out',type=Path,default=HERE/'run_checks'/'mix_sweep.csv')
     a=parser.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     pairs=[(.90,.70),(.85,.80),(.75,.65),(.60,.55),(.50,.45)]
     with ProcessPoolExecutor(a.jobs) as ex: tables=list(ex.map(solve_pair,pairs))
     df=pd.DataFrame([row for tab in tables for row in tab]).sort_values('solar_share',ascending=False)

@@ -2,9 +2,11 @@
 
 **2027–2035 • 29 December 2026 • 10,000 paired simulations per case**
 
+[Power dispatch case](power-dispatch.md) · [Excel workbook](Zambia_Copper_Power_2027_2035.xlsx) · [Portfolio](README.md)
+
 ## Reading the workbook
 
-1. Open `reference/Zambia_Copper_Power_2027_2035.xlsx`. **Summary** compares annual demand and system reliability. **Nine years** counts entire simulated histories. **Annual risk** contains all 144 combinations of year, supply and copper path.
+1. Open `Zambia_Copper_Power_2027_2035.xlsx`. **Summary** compares annual demand and system reliability. **Nine years** counts entire simulated histories. **Annual risk** contains all 144 combinations of year, supply and copper path.
 2. In **Copper test**, enter a whole number from 930,000 to 3,000,000 in the yellow cell **C7**. The 2031 demand, peak and chance of any supply shortfall respond to the input. The four limits in column H show the highest volumes consistent with full supply in at least 95% of 2031 trials. They do not estimate tonnes actually lost. The fixed tests at the bottom keep the three-million-tonne target.
 3. Open **Capacity mix** for ten ways of building out 10 GW. **Inputs** records sources and assumptions, **Checks** compares the simplified calculation with chronological dispatch, and **Limits** contains the 10,000 sets of cutoffs used by the Excel test. The PNG summarises the comparison.
 4. Use Python to change the underlying conditions and simulate new years of demand or changes in supply within the 2027–35 horizon. Only C7 is intended for interactive editing in this workbook. Editing the record of inputs in Excel will leave the original Monte Carlo paths in place.
@@ -94,11 +96,11 @@ python validate_dispatch.py --jobs 2 --out run/dispatch_check.csv
 python validate_paths.py --jobs 2 --out run/path_check.csv
 ```
 
-The main simulation uses [settings.json](settings.json) and the [dispatch inputs](v2/zambia_dispatch_inputs_v2.xlsx). An existing nonempty output directory results in a new timestamped subfolder. Use the printed run path in the following commands. Keep the original settings and seed for the reference tests. For new experiments, copy the JSON and pass `--settings my_settings.json` to the main program. The supplemental mix and validation scripts read the default settings.
+The main simulation uses [settings.json](settings.json) and the [dispatch inputs](zambia_dispatch_inputs_v2.xlsx). An existing nonempty output directory results in a new timestamped subfolder. Use the printed run path in the following commands. Keep the original settings and seed for the reference tests. For new experiments, copy the JSON and pass `--settings my_settings.json` to the main program. The supplemental mix and validation scripts read the default settings.
 
-The workbook contains fixed simulation results plus an interactive volume test. New Python runs generate CSV files. The saved chart can be regenerated with `python plot.py` from the published reference files.
+The workbook contains fixed simulation results plus an interactive volume test. New Python runs generate CSV files. Run `python plot.py` to create a fresh chart in `run_charts/` from the published tables. The mix, later-year and dispatch checks use `run_checks/` by default. The commands above send those outputs to the specified run folder.
 
-The nine binary files of individual trials are generated locally with `--save-draws` to keep this repository small. In each annual file, `ens` (unserved TWh) and `need` (signed firm MW) are indexed by fleet, copper path and trial. The arrays `total` (domestic TWh), `peak` and `mining_mw` are indexed by copper path and trial. Trial 1 has index 0. The input seed is 20261229. The hourly dispatch model and its tests are described in the [dispatch notes](v2/README.md).
+The nine binary files of individual trials are generated locally with `--save-draws` to keep this repository small. In each annual file, `ens` (unserved TWh) and `need` (signed firm MW) are indexed by fleet, copper path and trial. The arrays `total` (domestic TWh), `peak` and `mining_mw` are indexed by copper path and trial. Trial 1 has index 0. The input seed is 20261229. The hourly dispatch model and its tests are described in the [dispatch notes](hourly-dispatch.md).
 
 ## Public references
 

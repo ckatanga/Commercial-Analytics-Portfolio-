@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
 
-folder=Path(__file__).resolve().parent/'reference'
+folder = Path(__file__).resolve().parent
 cfg=json.loads((folder/'run_settings.json').read_text())
 def table(name):
     return pd.read_csv(folder/f'{name}.csv')

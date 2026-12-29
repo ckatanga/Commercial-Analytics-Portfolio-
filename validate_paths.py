@@ -46,7 +46,8 @@ def solve_path(arg):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jobs',type=int,default=1)
-    parser.add_argument('--out',type=Path,default=HERE/'path_check.csv')
+    parser.add_argument('--out',type=Path,default=HERE/'run_checks'/'path_check.csv')
     a=parser.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(a.jobs) as ex: rows=list(ex.map(solve_path,RUNS))
     pd.DataFrame(rows).to_csv(a.out,index=False)

@@ -72,8 +72,8 @@ class RiskTest(unittest.TestCase):
         self.assertAlmostEqual(gap[0],3)
 
     def test_preserved_v2(self):
-        cases,m,h=v2.load_inputs(HERE/'v2'/'zambia_dispatch_inputs_v2.xlsx')
-        ref=pd.read_csv(HERE/'v2'/'reference_v2.csv').set_index('scenario')
+        cases,m,h=v2.load_inputs(HERE/'zambia_dispatch_inputs_v2.xlsx')
+        ref=pd.read_csv(HERE/'reference_v2.csv').set_index('scenario')
         for key in ['Base_2027','Stress','Stress_solar','Solar_1300','Solar_1350','Both_rivers_dry','Stress_no_firm']:
             p=cases[key]
             f=v2.build_profiles(p,m,h,2027)
